@@ -90,6 +90,10 @@ function isProfileComplete() {
                         <li><a href="/HomelyStores/orders.php"><i class="fas fa-shopping-bag"></i> My Orders</a></li>
                         <li><a href="/HomelyStores/complete_profile.php"><i class="fas fa-user-circle"></i> Profile</a></li>
                     <?php endif; ?>
+                <?php endif; ?>
+                <li><a href="/HomelyStores/about.php">About</a></li>
+                <li><a href="/HomelyStores/contact.php">Contact</a></li>
+                <?php if (isLoggedIn()): ?>
                     <li><a href="/HomelyStores/logout.php">Logout</a></li>
                 <?php else: ?>
                     <li><a href="/HomelyStores/login.php">Login</a></li>

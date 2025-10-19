@@ -16,8 +16,8 @@
             </div>
             <div class="footer-section">
                 <h3>Contact Us</h3>
-                <p>Email: contact@homelystores.com</p>
-                <p>Phone: +1234567890</p>
+                <p>Email: alenkuriakose29@gmail.com</p>
+                <p>Phone: +91 8921169877</p>
             </div>
         </div>
         <div class="footer-bottom">

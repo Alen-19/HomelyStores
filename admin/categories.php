@@ -88,6 +88,9 @@ $categories = mysqli_query($conn, "SELECT c.*, COUNT(p.id) as product_count
                 <a href="customers.php">
                     <i class="fas fa-users"></i> Customers
                 </a>
+                <a href="revenue.php">
+                    <i class="fas fa-chart-line"></i> Revenue
+                </a>
                 <a href="../logout.php">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a>

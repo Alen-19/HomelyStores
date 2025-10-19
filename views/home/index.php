@@ -85,9 +85,10 @@
 
 <style>
 .hero {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/images/hero-bg.jpg');
+    background: linear-gradient(rgba(92, 51, 23, 0.7), rgba(92, 51, 23, 0.7)), url('assets/images/hero-background.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: bottom;
+    background-attachment: fixed;
     color: white;
     text-align: center;
     padding: 6rem 2rem;

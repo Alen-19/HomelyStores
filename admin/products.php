@@ -108,6 +108,9 @@ $products = mysqli_query($conn, "SELECT p.*, c.name as category_name
                 <a href="customers.php">
                     <i class="fas fa-users"></i> Customers
                 </a>
+                <a href="revenue.php">
+                    <i class="fas fa-chart-line"></i> Revenue
+                </a>
                 <a href="../logout.php">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a>
