@@ -165,8 +165,61 @@ if (quantityInput) {
 // Add order form submit handler
 document.getElementById('orderForm').addEventListener('submit', function(event) {
     event.preventDefault();
-    placeOrder(<?php echo $product_id; ?>, parseFloat($('#quantity').val()));
+    placeOrder(<?php echo $product_id; ?>, parseFloat(document.getElementById('quantity').value));
 });
+
+function placeOrder(productId, quantity) {
+    // Validate quantity
+    if (!quantity || quantity < 1 || quantity > 5) {
+        showMessage('Please enter a valid quantity between 1 and 5 kg', 'error');
+        return;
+    }
+
+    // Disable submit button
+    const submitBtn = document.querySelector('#orderForm button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Processing...';
+
+    // Send order request
+    fetch('ajax/create_order.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: 'product_id=' + productId + '&quantity_kg=' + quantity
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage(data.message, 'success');
+            // Redirect to orders page after a short delay
+            setTimeout(() => {
+                window.location.href = data.redirect || 'orders.php';
+            }, 1500);
+        } else {
+            showMessage(data.message || 'Error placing order', 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showMessage('Error placing order. Please try again.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    });
+}
+
+function showMessage(message, type) {
+    const messageDiv = document.getElementById('orderMessage');
+    messageDiv.textContent = message;
+    messageDiv.className = 'message message-' + type;
+    messageDiv.style.display = 'block';
+    
+    // Scroll to message
+    messageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
 function toggleWishlist(productId) {
     fetch('ajax/toggle_wishlist.php', {
